@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuizHelper</string>
+
+    <string name="main_subtitle">Chụp cắt câu hỏi, AI trả lời ngay bằng tiếng Việt</string>
+
+    <string name="credit_label">Số dư Credit</string>
+    <string name="credit_loading">…</string>
+    <string name="credit_unavailable">--</string>
+    <string name="refresh_credit">Làm mới</string>
+    <string name="get_credit">Lấy thêm Credit</string>
+
+    <string name="redeem_title">Nhập mã Code</string>
+    <string name="redeem_hint">Mã 8 ký tự</string>
+    <string name="redeem_button">Đổi mã lấy Credit</string>
+    <string name="redeem_bad_code">Mã Code gồm đúng 8 ký tự chữ và số.</string>
+
+    <string name="permissions_title">Quyền cần cấp</string>
+    <string name="perm_overlay_label">Hiển thị trên ứng dụng khác</string>
+    <string name="perm_notification_label">Thông báo</string>
+    <string name="perm_projection_info">Ghi màn hình: hệ thống sẽ hỏi khi bạn bật bong bóng nổi.</string>
+    <string name="perm_granted">Đã cấp</string>
+    <string name="perm_not_granted">Chưa cấp</string>
+    <string name="perm_not_needed">Không cần trên máy này</string>
+    <string name="grant_button">Cấp quyền</string>
+
+    <string name="start_bubble">Bật bong bóng nổi</string>
+    <string name="stop_bubble">Tắt bong bóng nổi</string>
+
+    <string name="device_title">Mã thiết bị</string>
+    <string name="device_help">Dùng khi bạn vào web lấy Credit bằng máy tính hoặc trình duyệt khác. Dán mã này vào ô Nhập mã thiết bị trên web.</string>
+    <string name="copy_uid">Copy mã thiết bị</string>
+    <string name="uid_copied">Đã copy mã thiết bị</string>
+
+    <string name="error_no_browser">Không tìm thấy trình duyệt để mở trang lấy Credit.</string>
+    <string name="error_overlay_needed">Hãy cấp quyền hiển thị trên ứng dụng khác trước, rồi bấm lại.</string>
+    <string name="error_notification_denied">Chưa cấp quyền thông báo. Bong bóng vẫn chạy nhưng thông báo trạng thái sẽ không hiện.</string>
+    <string name="error_projection_denied">Bạn đã từ chối quyền ghi màn hình nên chưa bật được bong bóng.</string>
+    <string name="error_projection_stopped">Hệ thống đã dừng ghi màn hình, bong bóng đã tắt.</string>
+    <string name="error_start_failed">Không bật được bong bóng nổi: %1$s</string>
+    <string name="error_capture_failed">Không chụp được màn hình. Hãy thử lại.</string>
+    <string name="error_black_image">Ảnh chụp bị đen hoàn toàn. Có thể ứng dụng bài thi đang chặn chụp màn hình. Credit của bạn không bị trừ.</string>
+    <string name="error_unknown">Có lỗi không xác định. Hãy thử lại.</string>
+
+    <string name="notification_channel_name">Bong bóng nổi QuizHelper</string>
+    <string name="notification_title">QuizHelper đang chạy</string>
+    <string name="notification_text">Chạm bong bóng nổi để chụp câu hỏi</string>
+    <string name="notification_stop">Tắt</string>
+
+    <string name="bubble_description">Bong bóng nổi QuizHelper</string>
+
+    <string name="crop_hint">Kéo ngón tay để khoanh vùng câu hỏi</string>
+    <string name="crop_cancel">Hủy</string>
+    <string name="crop_solve">Giải bài</string>
+
+    <string name="result_title">Đáp án</string>
+    <string name="result_error_title">Chưa có đáp án</string>
+    <string name="result_loading">AI đang giải bài…</string>
+    <string name="result_close">Đóng</string>
+    <string name="credit_left_format">Còn %1$d Credit</string>
+</resources>

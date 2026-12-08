@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#070B1F</color>
+    <color name="popup_bg">#0F1535</color>
+    <color name="surface">#14FFFFFF</color>
+    <color name="line">#2EFFFFFF</color>
+    <color name="text">#E9EEFF</color>
+    <color name="muted">#9BA7D1</color>
+    <color name="white">#FFFFFF</color>
+    <color name="violet">#7C5CFF</color>
+    <color name="blue">#3B82FF</color>
+    <color name="cyan">#35E0FF</color>
+    <color name="mint">#38F2A5</color>
+    <color name="rose">#FF6B8A</color>
+    <color name="amber">#FFC24D</color>
+    <color name="ic_launcher_background">#3B4BFF</color>
+</resources>
