@@ -8,6 +8,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
@@ -309,7 +310,14 @@ class MainActivity : Activity() {
     @Suppress("DEPRECATION")
     private fun requestScreenCapture() {
         val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        startActivityForResult(manager.createScreenCaptureIntent(), REQUEST_PROJECTION)
+        // Android 14 trở lên cho phép người dùng chọn "chia sẻ một ứng dụng", khi đó các ứng dụng
+        // khác bị chụp ra màu đen. Ép chụp toàn màn hình để tránh lỗi này.
+        val captureIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+        } else {
+            manager.createScreenCaptureIntent()
+        }
+        startActivityForResult(captureIntent, REQUEST_PROJECTION)
     }
 
     @Suppress("DEPRECATION")

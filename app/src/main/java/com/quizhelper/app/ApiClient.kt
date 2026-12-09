@@ -58,11 +58,12 @@ object ApiClient {
         execute(request)
     }
 
-    /** POST /api/solve: gửi ảnh JPEG câu hỏi để AI giải. */
-    suspend fun solve(uid: String, jpegBytes: ByteArray): ApiResult = withContext(Dispatchers.IO) {
+    /** POST /api/solve: gửi ảnh JPEG câu hỏi để AI giải. mode là "normal" (2 Credit) hoặc "high" (3 Credit). */
+    suspend fun solve(uid: String, jpegBytes: ByteArray, mode: String): ApiResult = withContext(Dispatchers.IO) {
         val multipartBody = MultipartBody.Builder()
             .setType(MultipartBody.FORM)
             .addFormDataPart("uid", uid)
+            .addFormDataPart("mode", mode)
             .addFormDataPart("image", "question.jpg", jpegBytes.toRequestBody(jpegMediaType))
             .build()
         val request = Request.Builder()

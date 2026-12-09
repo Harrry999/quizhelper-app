@@ -71,6 +71,8 @@ class FloatingService : Service() {
         private const val CAPTURE_RETRY_DELAY_MS = 80L
         private const val CAPTURE_MAX_ATTEMPTS = 40
         private const val BLACK_SAMPLE_GRID = 100
+        private const val SOLVE_MODE_FAST = "normal"
+        private const val SOLVE_MODE_DEEP = "high"
 
         @Volatile
         var isRunning: Boolean = false
@@ -87,6 +89,7 @@ class FloatingService : Service() {
     private class ResultViews(
         val title: TextView,
         val loadingRow: View,
+        val loadingText: TextView,
         val scroll: View,
         val text: TextView,
         val creditInfo: TextView,
@@ -519,6 +522,10 @@ class FloatingService : Service() {
             val bitmap = captureFrame()
             if (bitmap == null) {
                 showResultMessage(getString(R.string.error_capture_failed))
+            } else if (isMostlyBlack(bitmap)) {
+                // Cả màn hình đen: báo ngay thay vì để người dùng khoanh vùng trên ảnh đen.
+                bitmap.recycle()
+                showResultMessage(getString(R.string.error_black_screen))
             } else {
                 showCropOverlay(bitmap)
             }
@@ -548,14 +555,19 @@ class FloatingService : Service() {
         val root = LayoutInflater.from(this).inflate(R.layout.overlay_crop, null)
         val cropView = root.findViewById<CropOverlayView>(R.id.cropView)
         val cancelButton = root.findViewById<Button>(R.id.btnCropCancel)
-        val solveButton = root.findViewById<Button>(R.id.btnCropSolve)
+        val fastButton = root.findViewById<Button>(R.id.btnCropSolveFast)
+        val deepButton = root.findViewById<Button>(R.id.btnCropSolveDeep)
 
         cropView.setBitmap(bitmap)
-        solveButton.isEnabled = false
-        solveButton.alpha = 0.4f
+        fastButton.isEnabled = false
+        fastButton.alpha = 0.4f
+        deepButton.isEnabled = false
+        deepButton.alpha = 0.4f
         cropView.onSelectionChanged = { hasSelection ->
-            solveButton.isEnabled = hasSelection
-            solveButton.alpha = if (hasSelection) 1f else 0.4f
+            fastButton.isEnabled = hasSelection
+            fastButton.alpha = if (hasSelection) 1f else 0.4f
+            deepButton.isEnabled = hasSelection
+            deepButton.alpha = if (hasSelection) 1f else 0.4f
         }
         cancelButton.setOnClickListener {
             closeCropOverlay()
@@ -564,10 +576,16 @@ class FloatingService : Service() {
             isBusy = false
             addBubble()
         }
-        solveButton.setOnClickListener {
+        fastButton.setOnClickListener {
             val selectedRect = cropView.getSelectionInBitmapPixels()
             if (selectedRect != null) {
-                onCropConfirmed(selectedRect)
+                onCropConfirmed(selectedRect, SOLVE_MODE_FAST)
+            }
+        }
+        deepButton.setOnClickListener {
+            val selectedRect = cropView.getSelectionInBitmapPixels()
+            if (selectedRect != null) {
+                onCropConfirmed(selectedRect, SOLVE_MODE_DEEP)
             }
         }
 
@@ -583,7 +601,7 @@ class FloatingService : Service() {
     // ------------------------------------------------------------------
     // Cắt ảnh, kiểm tra ảnh đen, thu nhỏ, nén JPEG, gửi /api/solve
     // ------------------------------------------------------------------
-    private fun onCropConfirmed(selectedRect: Rect) {
+    private fun onCropConfirmed(selectedRect: Rect, mode: String) {
         val source = fullBitmap
         closeCropOverlay()
         fullBitmap = null
@@ -592,7 +610,7 @@ class FloatingService : Service() {
             return
         }
         val views = openResultPopup()
-        showLoading(views)
+        showLoading(views, mode == SOLVE_MODE_DEEP)
 
         serviceScope.launch {
             val prepared = withContext(Dispatchers.Default) { prepareJpeg(source, selectedRect) }
@@ -601,7 +619,7 @@ class FloatingService : Service() {
                     showError(views, getString(R.string.error_black_image), null)
                 }
                 is PreparedImage.Ready -> {
-                    val result = ApiClient.solve(deviceUid, prepared.jpegBytes)
+                    val result = ApiClient.solve(deviceUid, prepared.jpegBytes, mode)
                     val answer = result.answer
                     if (result.ok && !answer.isNullOrBlank()) {
                         showAnswer(views, answer, result.credits)
@@ -684,6 +702,7 @@ class FloatingService : Service() {
         val views = ResultViews(
             root.findViewById(R.id.resultTitle),
             root.findViewById(R.id.loadingRow),
+            root.findViewById(R.id.loadingText),
             root.findViewById(R.id.resultScroll),
             root.findViewById(R.id.resultText),
             root.findViewById(R.id.creditInfo),
@@ -718,8 +737,9 @@ class FloatingService : Service() {
         addBubble()
     }
 
-    private fun showLoading(views: ResultViews) {
+    private fun showLoading(views: ResultViews, deep: Boolean) {
         views.title.setText(R.string.result_title)
+        views.loadingText.setText(if (deep) R.string.result_loading_deep else R.string.result_loading)
         views.loadingRow.visibility = View.VISIBLE
         views.scroll.visibility = View.GONE
         views.creditInfo.visibility = View.GONE

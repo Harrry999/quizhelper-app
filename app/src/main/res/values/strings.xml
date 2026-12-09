@@ -40,6 +40,7 @@
     <string name="error_start_failed">Không bật được bong bóng nổi: %1$s</string>
     <string name="error_capture_failed">Không chụp được màn hình. Hãy thử lại.</string>
     <string name="error_black_image">Ảnh chụp bị đen hoàn toàn. Có thể ứng dụng bài thi đang chặn chụp màn hình. Credit của bạn không bị trừ.</string>
+    <string name="error_black_screen">Màn hình chụp ra toàn màu đen. Nguyên nhân thường gặp: khi bật bong bóng bạn chọn “Chia sẻ một ứng dụng” thay vì “Toàn màn hình”, hoặc ứng dụng / tab ẩn danh đang chặn chụp màn hình. Hãy tắt rồi bật lại bong bóng và chọn chia sẻ toàn màn hình.</string>
     <string name="error_unknown">Có lỗi không xác định. Hãy thử lại.</string>
 
     <string name="notification_channel_name">Bong bóng nổi QuizHelper</string>
@@ -52,10 +53,14 @@
     <string name="crop_hint">Kéo ngón tay để khoanh vùng câu hỏi</string>
     <string name="crop_cancel">Hủy</string>
     <string name="crop_solve">Giải bài</string>
+    <string name="crop_solve_fast">Giải nhanh\n2 Credit</string>
+    <string name="crop_solve_deep">Giải kỹ\n3 Credit</string>
+    <string name="crop_mode_hint">Nhanh: trả lời sớm nhưng chưa chắc đúng 100%. Kỹ: suy nghĩ lâu hơn, chính xác hơn.</string>
 
     <string name="result_title">Đáp án</string>
     <string name="result_error_title">Chưa có đáp án</string>
     <string name="result_loading">AI đang giải bài…</string>
+    <string name="result_loading_deep">AI đang suy nghĩ kỹ, có thể mất 20 đến 40 giây…</string>
     <string name="result_close">Đóng</string>
     <string name="credit_left_format">Còn %1$d Credit</string>
 </resources>
