@@ -116,7 +116,7 @@ object ApiClient {
                 "Máy chủ trả về dữ liệu lạ (mã HTTP $httpCode). Hãy thử lại sau.",
                 null,
                 null,
-                "bad_response"
+                "bad_response" 
             )
         }
     }
